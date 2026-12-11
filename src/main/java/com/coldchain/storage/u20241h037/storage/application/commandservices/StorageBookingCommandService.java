@@ -6,5 +6,5 @@ import com.coldchain.storage.u20241h037.storage.domain.model.commands.CreateStor
 
 public interface StorageBookingCommandService {
 
-    Result<Long, ApplicationError> createStorageBooking(CreateStorageBookingCommand command);
+    Result<Long, ApplicationError> handle(CreateStorageBookingCommand command);
 }

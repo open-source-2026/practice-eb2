@@ -24,7 +24,7 @@ public class StorageBookingCommandServiceImpl implements StorageBookingCommandSe
      * @return a Result containing the ID of the created storage booking or an ApplicationError if creation fails
      */
     @Override
-    public Result<Long, ApplicationError> createStorageBooking(CreateStorageBookingCommand command) {
+    public Result<Long, ApplicationError> handle(CreateStorageBookingCommand command) {
 
         var storageBooking = new StorageBooking(command);
 
