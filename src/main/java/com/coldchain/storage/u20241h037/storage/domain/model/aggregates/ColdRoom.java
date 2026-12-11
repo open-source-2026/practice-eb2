@@ -23,7 +23,7 @@ public class ColdRoom {
         this.activeBookingId = activeBookingId;
     }
 
-    public ColdRoom reconstitute(Long id, String roomCode, String locationCode, StorageCapacity availableCapacity, Long activeBookingId) {
+    public static ColdRoom reconstitute(Long id, String roomCode, String locationCode, StorageCapacity availableCapacity, Long activeBookingId) {
         return new ColdRoom(id, roomCode, locationCode, availableCapacity, activeBookingId);
     }
 
