@@ -1,6 +1,8 @@
 package com.coldchain.storage.u20241h037.storage.infrastructure.persistence.jpa.assembler;
 
 import com.coldchain.storage.u20241h037.storage.domain.model.aggregates.ColdRoom;
+import com.coldchain.storage.u20241h037.storage.domain.model.valueobjects.StorageCapacity;
+import com.coldchain.storage.u20241h037.storage.infrastructure.persistence.jpa.embeddable.StorageCapacityPersistenceEmbeddable;
 import com.coldchain.storage.u20241h037.storage.infrastructure.persistence.jpa.entities.ColdRoomPersistenceEntity;
 
 public final class ColdRoomPersistenceAssembler {
@@ -12,11 +14,16 @@ public final class ColdRoomPersistenceAssembler {
     public static ColdRoom toDomainFromPersistence(ColdRoomPersistenceEntity entity) {
         if (entity == null) return null;
 
+        var availableCapacity = new StorageCapacity(
+                entity.getAvailableCapacity().getAmount(),
+                entity.getAvailableCapacity().getUnit()
+        );
+
         return ColdRoom.reconstitute(
                 entity.getId(),
                 entity.getRoomCode(),
                 entity.getLocationCode(),
-                entity.getAvailableCapacity(),
+                availableCapacity,
                 entity.getActiveBookingId()
         );
     }
@@ -25,11 +32,16 @@ public final class ColdRoomPersistenceAssembler {
 
         if (domain == null) return null;
 
+        var availableCapacity = new StorageCapacityPersistenceEmbeddable(
+                domain.getAvailableCapacity().amount(),
+                domain.getAvailableCapacity().unit()
+        );
+
         ColdRoomPersistenceEntity entity = new ColdRoomPersistenceEntity();
         entity.setId(domain.getId());
         entity.setRoomCode(domain.getRoomCode());
         entity.setLocationCode(domain.getLocationCode());
-        entity.setAvailableCapacity(domain.getAvailableCapacity());
+        entity.setAvailableCapacity(availableCapacity);
         entity.setActiveBookingId(domain.getActiveBookingId());
 
         return entity;

@@ -1,12 +1,8 @@
 package com.coldchain.storage.u20241h037.storage.infrastructure.persistence.jpa.entities;
 
 import com.coldchain.storage.u20241h037.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
-import com.coldchain.storage.u20241h037.storage.domain.model.valueobjects.StorageCapacity;
-import com.coldchain.storage.u20241h037.storage.infrastructure.persistence.jpa.converters.StorageCapacityPersistenceConverter;
-import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.coldchain.storage.u20241h037.storage.infrastructure.persistence.jpa.embeddable.StorageCapacityPersistenceEmbeddable;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -25,9 +21,10 @@ public class ColdRoomPersistenceEntity extends AuditableAbstractPersistenceEntit
     @Column(nullable = false)
     private String locationCode;
 
-    @Convert(converter = StorageCapacityPersistenceConverter.class)
+
+    @Embedded
     @Column(nullable = false)
-    private StorageCapacity availableCapacity;
+    private StorageCapacityPersistenceEmbeddable availableCapacity;
 
     @Column(nullable = false)
     private Long activeBookingId;
