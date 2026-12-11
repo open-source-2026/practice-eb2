@@ -26,9 +26,9 @@ public class ColdRoomRepositoryImpl implements ColdRoomRepository {
 
 
     /**
-     * Saves a ColdRoom aggregate to the database and publishes any domain events associated with it.
+     * Retrieves all ColdRoom aggregates from the database.
      *
-     * @param coldRoom the ColdRoom aggregate to be saved
+     * @return a list of ColdRoom aggregates
      */
     @Override
     public List<ColdRoom> findAll() {
@@ -36,5 +36,21 @@ public class ColdRoomRepositoryImpl implements ColdRoomRepository {
                 .map(ColdRoomPersistenceAssembler::toDomainFromPersistence)
                 .toList();
     }
+
+    /**
+     * Saves a ColdRoom aggregate to the database and publishes any domain events associated with it.
+     *
+     * @param coldRoom the ColdRoom aggregate to be saved
+     * @return the saved ColdRoom aggregate
+     */
+    @Override
+    public ColdRoom save(ColdRoom coldRoom) {
+
+        var saved = coldRoomPersistenceRepository.save(ColdRoomPersistenceAssembler.toPersistenceFromDomain(coldRoom));
+        var savedColdRoom = ColdRoomPersistenceAssembler.toDomainFromPersistence(saved);
+        domainEventPublisher.publishAndClearEvents(coldRoom);
+        return savedColdRoom;
+    }
+
 
 }
