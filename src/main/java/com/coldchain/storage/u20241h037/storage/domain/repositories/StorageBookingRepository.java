@@ -1,6 +1,9 @@
 package com.coldchain.storage.u20241h037.storage.domain.repositories;
 
+import com.coldchain.storage.u20241h037.storage.domain.model.aggregates.ColdRoom;
 import com.coldchain.storage.u20241h037.storage.domain.model.aggregates.StorageBooking;
+
+import java.util.Optional;
 
 public interface StorageBookingRepository {
 
@@ -10,5 +13,6 @@ public interface StorageBookingRepository {
 
     boolean existsById(Long id);
 
+    Optional<StorageBooking> findStorageBookingById(Long id);
 
 }

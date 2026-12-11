@@ -10,7 +10,7 @@ public record CreateStorageBookingResource (
         Long roomId,
         String customerId,
         StorageCapacity requestedCapacity,
-        // BookingStatus bookingStatus, // This field is commented out as it may not be needed during the creation of a booking
+        BookingStatus bookingStatus, // This field is commented out as it may not be needed during the creation of a booking
         LocalDateTime requestedAt
 
 ) {
