@@ -1,11 +1,11 @@
 package com.coldchain.storage.u20241h037.storage.domain.model.aggregates;
 
+import com.coldchain.storage.u20241h037.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import com.coldchain.storage.u20241h037.storage.domain.model.commands.CreateStorageBookingCommand;
 import com.coldchain.storage.u20241h037.storage.domain.model.valueobjects.BookingStatus;
 import com.coldchain.storage.u20241h037.storage.domain.model.valueobjects.StorageCapacity;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.data.domain.AbstractAggregateRoot;
 
 import java.time.LocalDateTime;
 
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  */
 @Getter
 @Setter
-public class StorageBooking extends AbstractAggregateRoot<StorageBooking> {
+public class StorageBooking extends AbstractDomainAggregateRoot<StorageBooking> {
 
     private Long id;
     private Long roomId;
