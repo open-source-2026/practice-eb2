@@ -21,9 +21,7 @@ public class ColdRoomPersistenceEntity extends AuditableAbstractPersistenceEntit
     @Column(nullable = false)
     private String locationCode;
 
-
     @Embedded
-    @Column(nullable = false)
     private StorageCapacityPersistenceEmbeddable availableCapacity;
 
     @Column(nullable = true)
