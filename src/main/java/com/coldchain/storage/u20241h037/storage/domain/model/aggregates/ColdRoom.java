@@ -1,12 +1,13 @@
 package com.coldchain.storage.u20241h037.storage.domain.model.aggregates;
 
+import com.coldchain.storage.u20241h037.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import com.coldchain.storage.u20241h037.storage.domain.model.valueobjects.StorageCapacity;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
-public class ColdRoom {
+public class ColdRoom extends AbstractDomainAggregateRoot<ColdRoom> {
 
     private Long id;
     private String roomCode;

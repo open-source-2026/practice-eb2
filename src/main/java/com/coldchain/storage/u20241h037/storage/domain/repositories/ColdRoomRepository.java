@@ -7,4 +7,6 @@ import java.util.List;
 public interface ColdRoomRepository {
 
     List<ColdRoom> findAll();
+
+    ColdRoom save(ColdRoom coldRoom);
 }
