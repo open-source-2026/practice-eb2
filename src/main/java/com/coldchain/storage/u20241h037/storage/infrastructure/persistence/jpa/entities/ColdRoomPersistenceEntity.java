@@ -26,6 +26,6 @@ public class ColdRoomPersistenceEntity extends AuditableAbstractPersistenceEntit
     @Column(nullable = false)
     private StorageCapacityPersistenceEmbeddable availableCapacity;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private Long activeBookingId;
 }
